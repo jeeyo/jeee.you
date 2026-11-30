@@ -1,6 +1,6 @@
 # jeee.you
 
-The directory page at [jeee.you](https://jeee.you): a list of [isère](https://github.com/jeeyo/isere) showcases, each running on real hardware at home.
+The directory page at [jeee.you](https://jeee.you): a list of [isère](https://github.com/jeeyo/isere) showcases, each running on real hardware at home. The whole site is `index.html`.
 
 | Path | Showcase | Repository |
 |---|---|---|
@@ -10,20 +10,20 @@ The directory page at [jeee.you](https://jeee.you): a list of [isère](https://g
 
 ```
 browser ── https://jeee.you ── Cloudflare ── Cloudflare Tunnel ── cloudflared (home cluster)
-                                                                     ├── /ha.mr…    → the FRDM-K64F board
-                                                                     └── everything else → this page (nginx)
+                                                                     ├── /ha.mr…        → the FRDM-K64F board
+                                                                     └── everything else → index.html (nginx)
 ```
 
-- `site/index.html` is the whole site. Links made before ha.mr moved under `/ha.mr` (`jeee.you/#<payload>`) are sent on to `/ha.mr/` by its first script, since a `#` never reaches a server.
-- `kustomization.yaml` turns `site/` into a ConfigMap, served by `deploy/directory.yaml` (unprivileged nginx, read-only, no service account token). ArgoCD deploys it from this repository into the `jeee-you` namespace; the ArgoCD app, the `cloudflared` routes and the NetworkPolicies are in `jeeyo/home` (`k8s/apps/wave-3/jeee-you-directory.yaml`, `k8s/manifests/jeee-you-resources/`).
+- A pod in the home cluster pulls this repository every minute (git-sync) and serves `index.html` at `/` with nginx, so a push to `main` is live within a minute. Nothing else in the repository is served. The manifests (the ArgoCD app `jeee.you`, `cloudflared`'s routes, the NetworkPolicies) are in `jeeyo/home`, `k8s/manifests/jeee.you/`.
+- Links made before ha.mr moved under `/ha.mr` (`jeee.you/#<payload>`) are sent on to `/ha.mr/` by the page's first script, since a `#` never reaches a server.
 
 ## Adding a showcase
 
-1. Give it a path prefix of its own, `/<name>`, served under that prefix by its app.
+1. Name it `isere-<name>`, and give it a path prefix of its own, `/<name>`, served under that prefix by its app.
 2. Route the prefix to it in `cloudflared`'s ingress (`jeeyo/home`), and let `cloudflared` reach it in the NetworkPolicy.
-3. Add it to `site/index.html` and to the table above.
+3. Add it to `index.html` and to the table above.
 
-To preview the page: `python3 -m http.server -d site 8000`, then open `http://localhost:8000/`.
+To preview the page: `python3 -m http.server 8000`, then open `http://localhost:8000/`.
 
 ## Licence
 
