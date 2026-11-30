@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>jeee.you</title>
+<meta name="description" content="Showcases of isère, a JavaScript serverless platform for microcontrollers.">
+<script>
+  // Short links made before ha.mr moved under /ha.mr were https://jeee.you/#<payload>; a # never
+  // reaches a server, so this page sends them on before anything renders.
+  if (location.hash.length > 1) location.replace('/ha.mr/' + location.hash)
+</script>
+<style>
+  :root {
+    --bg: #f6f4ef; --fg: #1d1b18; --muted: #6b665d; --line: #d9d4c8;
+    --accent: #c2410c; --card: #fffdf8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151412; --fg: #ece8df; --muted: #9b958a; --line: #34312b; --accent: #f97316; --card: #1c1a17; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 16px 48px; }
+  h1 { font: 600 2.4rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 32px; }
+  a { color: inherit; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li + li { margin-top: 12px; }
+  .show {
+    display: block; padding: 16px 18px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; text-decoration: none;
+  }
+  .show:hover, .show:focus-visible { border-color: var(--accent); outline: none; }
+  .name { font: 600 1.1rem/1.3 ui-monospace, "SF Mono", Menlo, monospace; color: var(--accent); }
+  .what { margin: 4px 0 0; }
+  .how { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  footer p { margin: 0 0 10px; }
+  @media (max-width: 480px) { h1 { font-size: 2rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>jeee.you</h1>
+  <p class="lede">Showcases of <a href="https://github.com/jeeyo/isere">isère</a>, a JavaScript serverless platform for microcontrollers.</p>
+
+  <ul>
+    <li>
+      <a class="show" href="/ha.mr/">
+        <span class="name">/ha.mr</span>
+        <p class="what">Link <s>shortener</s> compressor ported from ha.mr: the short link is the long one, compressed.</p>
+        <p class="how">On an NXP FRDM-K64F (120 MHz Cortex-M4F, 256 KB of RAM) · <span>github.com/jeeyo/isere-ha.mr</span></p>
+      </a>
+    </li>
+  </ul>
+
+  <footer>
+    <p>Each showcase runs on real hardware at home, reached through a Cloudflare Tunnel.</p>
+    <p>Source: <a href="https://github.com/jeeyo/jeee.you">github.com/jeeyo/jeee.you</a> (this page) · <a href="https://github.com/jeeyo/isere">github.com/jeeyo/isere</a></p>
+  </footer>
+</main>
+</body>
+</html>

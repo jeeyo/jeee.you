@@ -1,0 +1,12 @@
+# The jeee.you directory, deployed by ArgoCD from this repository (the app is in jeeyo/home,
+# k8s/apps/wave-3/jeee-you-directory.yaml). site/ becomes a ConfigMap whose name carries a hash of
+# its contents, so a change to a page rolls the pods over.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: jeee-you
+resources:
+  - deploy/directory.yaml
+configMapGenerator:
+  - name: jeee-you-directory-site
+    files:
+      - site/index.html

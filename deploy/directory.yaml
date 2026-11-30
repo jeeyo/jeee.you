@@ -1,0 +1,59 @@
+# A static page in nginx, unprivileged and read-only: cloudflared, in the same namespace, sends it
+# every jeee.you path that isn't a showcase (/ha.mr goes to its board). The NetworkPolicies that
+# let cloudflared reach it are in jeeyo/home, next to cloudflared's own.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jeee-you-directory
+  labels:
+    app: jeee-you-directory
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: jeee-you-directory
+  template:
+    metadata:
+      labels:
+        app: jeee-you-directory
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: nginx
+          image: nginxinc/nginx-unprivileged:1.30.6-alpine
+          ports:
+            - { name: http, containerPort: 8080 }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          readinessProbe:
+            httpGet: { path: /, port: http }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 5m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }
+          volumeMounts:
+            - { name: site, mountPath: /usr/share/nginx/html, readOnly: true }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: site
+          configMap:
+            name: jeee-you-directory-site
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jeee-you-directory
+  labels:
+    app: jeee-you-directory
+spec:
+  selector:
+    app: jeee-you-directory
+  ports:
+    - { name: http, port: 80, targetPort: http }
