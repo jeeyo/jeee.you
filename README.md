@@ -12,9 +12,11 @@ The directory page at [jeee.you](https://jeee.you): a list of [isère](https://g
 
 ```
 browser ── https://jeee.you ── Cloudflare ── Cloudflare Tunnel ── cloudflared
-                                                                     ├── /ha.mr…        → the FRDM-K64F board
-                                                                     └── everything else → index.html (nginx)
+                                                                     ├── /doom/api/…     → the FRDM-K64F board
+                                                                     └── everything else → index.html and doom/ (nginx)
 ```
+
+The one board runs one showcase at a time, now `/doom`. The game itself runs in the browser, from [`doom/`](doom/README.md); the board relays the players' packets.
 
 ## Adding a showcase
 
@@ -26,4 +28,4 @@ To preview the page: `python3 -m http.server 8000`, then open `http://localhost:
 
 ## Licence
 
-Apache-2.0 (`LICENSE`).
+Apache-2.0 (`LICENSE`), except `doom/dist/`, which is GPL-2.0 (`doom/dist/COPYING.md`).
